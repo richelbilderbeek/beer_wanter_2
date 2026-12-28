@@ -1,0 +1,48 @@
+# Upload the version of BeerWanter 2 that is playable in a web browser
+# to https://richelbilderbeek.itch.io/beer-wanter-2
+#
+# Needs the repository secret BUTLER_API_KEY,
+# from https://itch.io/user/settings/api-keys
+name: Release to itch.io
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/release_itch.yaml
+      - beer_wanter_2.pde
+      - '*.png'
+      - scripts/create_game_html.sh
+
+jobs:
+  release_itch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check that the itch.io API key is set
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          if [ -z "$BUTLER_API_KEY" ]; then
+            echo "::error::Add the repository secret BUTLER_API_KEY"
+            exit 1
+          fi
+      - name: Build the game
+        run: ./scripts/create_game_html.sh
+      - name: Collect the game
+        run: |
+          mkdir itch_build
+          cp docs/game/* itch_build/
+          cp itch_build/beer_wanter_2.html itch_build/index.html
+      - name: Install butler
+        run: |
+          curl -sSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler
+          chmod +x butler/butler
+          ./butler/butler -V
+      - name: Upload to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: ./butler/butler push itch_build richelbilderbeek/beer-wanter-2:html5
