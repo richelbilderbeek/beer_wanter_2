@@ -88,3 +88,5 @@ Ubuntu
 richelbilderbeek
 wanter
 js
+Bilderbeek's
+codecov
