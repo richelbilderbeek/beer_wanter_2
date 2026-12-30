@@ -17,7 +17,7 @@ if [ ! -f beer_wanter_2.pde ]; then
 fi
 
 # The images
-cp PicBeer.png PicHand.png docs/game/
+cp data/PicBeer.png data/PicHand.png docs/game/
 
 # Processing.js has no 'fullScreen', so use a fixed size,
 # and it must preload the images before 'setup' uses their sizes

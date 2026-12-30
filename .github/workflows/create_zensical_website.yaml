@@ -3,17 +3,19 @@ name: Create Zensical website
 
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
     paths:
+      - .github/workflows/build_game.yaml
       - .github/workflows/create_zensical_website.yaml
       - 'docs/**'
       - zensical.toml
       - beer_wanter_2.pde
       - scripts/create_game_html.sh
-      - PicBeer.png
-      - PicHand.png
+      - 'data/**'
+      - 'debian/**'
 
 permissions:
   contents: read
@@ -21,7 +23,11 @@ permissions:
   id-token: write
 
 jobs:
+  build_game:
+    uses: ./.github/workflows/build_game.yaml
+
   create_zensical_website:
+    needs: build_game
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -36,6 +42,17 @@ jobs:
       # see docs/play.md for the iframe that shows it
       - name: Add the game to the website
         run: ./scripts/create_game_html.sh
+      - name: Add the Debian version
+        uses: actions/download-artifact@v4
+        with:
+          name: beer_wanter_2_debian
+          path: docs
+      - name: Get the Windows version
+        uses: actions/download-artifact@v4
+        with:
+          name: beer_wanter_2_windows
+          path: beer_wanter_2_windows
+      - run: zip -q -r docs/beer_wanter_2_windows.zip beer_wanter_2_windows
       - run: pip install zensical
       - run: zensical build --clean --strict
       - uses: actions/upload-pages-artifact@v4

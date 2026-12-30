@@ -6,3 +6,20 @@ application.windows32
 application.windows64
 application.macosx
 itch_build
+
+# Created by download_processing.sh, build.sh and test.sh
+/processing-4.3
+/processing.tgz
+/build/
+
+# Generated when building the website
+/docs/beer_wanter_2.deb
+/docs/beer_wanter_2_windows.zip
+/site/
+
+# Generated when building the Debian package
+/debian/.debhelper/
+/debian/beer-wanter-2/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars

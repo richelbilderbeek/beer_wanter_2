@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Beer Wanter 2
+GenericName=Beer grabbing game
+Comment=Grab the beer: the keyboard-friendly edition
+Exec=/usr/games/beer_wanter_2
+Icon=beer-wanter-2
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=beer;hand;keyboard;

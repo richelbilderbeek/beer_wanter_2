@@ -1,6 +1,8 @@
 {
   "ignorePatterns": [
-    { "pattern": "^/beer_wanter_2/game/" }
+    { "pattern": "^/beer_wanter_2/game/" },
+    { "pattern": "^https://richelbilderbeek.github.io/beer_wanter_2/beer_wanter_2.deb$" },
+    { "pattern": "^https://richelbilderbeek.github.io/beer_wanter_2/beer_wanter_2_windows.zip$" }
   ],
   "retryOn429": true,
   "retryCount": 5,

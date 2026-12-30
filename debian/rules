@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+# './build.sh' has built the game already
+override_dh_auto_clean override_dh_auto_configure override_dh_auto_build override_dh_auto_test:
+
+override_dh_auto_install:
+	install -D debian/beer_wanter_2.sh debian/beer-wanter-2/usr/games/beer_wanter_2
+	install -D -m 644 build/beer_wanter_2.jar debian/beer-wanter-2/usr/share/beer-wanter-2/beer_wanter_2.jar
+	install -D -m 644 build/core.jar debian/beer-wanter-2/usr/share/beer-wanter-2/core.jar
+	install -D -m 644 debian/beer-wanter-2.desktop debian/beer-wanter-2/usr/share/applications/beer-wanter-2.desktop
+	install -D -m 644 PicBeer.svg debian/beer-wanter-2/usr/share/icons/hicolor/scalable/apps/beer-wanter-2.svg

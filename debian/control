@@ -1,0 +1,20 @@
+Source: beer-wanter-2
+Section: games
+Priority: optional
+Maintainer: Richèl Bilderbeek <richel@richelbilderbeek.nl>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://richelbilderbeek.github.io/beer_wanter_2/
+Vcs-Git: https://github.com/richelbilderbeek/beer_wanter_2.git
+Vcs-Browser: https://github.com/richelbilderbeek/beer_wanter_2
+Rules-Requires-Root: no
+
+Package: beer-wanter-2
+Architecture: all
+Depends: ${misc:Depends}, default-jre (>= 2:1.17), fonts-dejavu-core
+Description: game in which you have to grab a beer
+ Steer the hand with the arrow keys
+ and press the space bar to grab the beer.
+ .
+ The more beers you have gotten, the harder it becomes to get the next one:
+ the beer starts to shake.

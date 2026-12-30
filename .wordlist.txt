@@ -81,3 +81,10 @@ Devlog
 devlog
 itchio
 Wanter
+GPL
+GoatCounter
+Debian
+Ubuntu
+richelbilderbeek
+wanter
+js

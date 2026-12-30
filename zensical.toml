@@ -1,5 +1,5 @@
 [project]
-site_name = "BeerWanter2"
+site_name = "Beer Wanter 2"
 site_url = "https://richelbilderbeek.github.io/beer_wanter_2/"
 repo_url = "https://github.com/richelbilderbeek/beer_wanter_2"
 edit_uri = "blob/main/docs/"
@@ -9,20 +9,26 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# The theme of the website matches the theme of the game
+extra_css = [
+  "stylesheets/beer_wanter_2.css",
+]
+
 nav = [
   { "Start" = "README.md"},
   "play.md",
   { "Screenshots" = "screenshots.md" },
+  { "Requirements" = "requirements.md" },
   { "Devlog" = "devlog.md" },
 ]
 
 [project.theme]
 # https://zensical.org/docs/setup/basics/?h=theme#theme-variant
 variant = "classic"
-palette.primary = "yellow"
+palette.primary = "custom"
 
-favicon = "icon.png"
-logo = "icon.png"
+favicon = "PicBeer.png"
+logo = "PicBeer.png"
 
 # https://zensical.org/docs/setup/language/
 language = "en"

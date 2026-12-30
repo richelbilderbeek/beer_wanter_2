@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="40" viewBox="0 0 64 40">
+<!-- A hand that reaches for a beer, drawn by the AI Claude for Beer Wanter 2.
+     data/PicHand.png is made from this file:
+     rsvg-convert PicHand.svg -o data/PicHand.png -->
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g stroke="#fff">
+<path d="M63 21H46" stroke-width="16" stroke-linecap="butt"/>
+<path d="M34 13H46L51 19V27L44 33H34L30 25Z" fill="#fff" stroke-width="8"/>
+<path d="M40 11Q33 9 27 4.5" stroke-width="9"/>
+<path d="M34 14.5H7.5" stroke-width="7.6"/><path d="M34 21.2H4.5" stroke-width="7.6"/><path d="M34 27.9H8" stroke-width="7.6"/><path d="M36 34.2H15" stroke-width="7"/>
+</g>
+<g stroke="#000">
+<path d="M64 21H46" stroke-width="14" stroke-linecap="butt"/>
+<path d="M34 13H46L51 19V27L44 33H34L30 25Z" fill="#000" stroke-width="6"/>
+<path d="M40 11Q33 9 27 4.5" stroke-width="7"/>
+<path d="M34 14.5H7.5" stroke-width="5.4"/><path d="M34 21.2H4.5" stroke-width="5.4"/><path d="M34 27.9H8" stroke-width="5.4"/><path d="M36 34.2H15" stroke-width="5"/>
+</g>
+</g>
+</svg>
