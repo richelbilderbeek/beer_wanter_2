@@ -125,7 +125,13 @@ jobs:
           Remove-Item -Recurse processing-4.3, processing.zip
           $env:PATH = "C:\Windows\System32;C:\Windows"
           Remove-Item Env:JAVA_HOME -ErrorAction Ignore
-          Start-Process -FilePath beer_wanter_2_windows/beer_wanter_2.exe
+          Get-ChildItem beer_wanter_2_windows/java/bin/java* -Name; Get-ChildItem beer_wanter_2_windows/lib -Name
+          Start-Process -FilePath beer_wanter_2_windows/beer_wanter_2.exe -ArgumentList "--l4j-debug"
+          Start-Sleep -Seconds 8
+          Get-Content beer_wanter_2_windows/launch4j.log -ErrorAction Continue
+          $j = Start-Process -PassThru -NoNewWindow -WorkingDirectory beer_wanter_2_windows -FilePath beer_wanter_2_windows/java/bin/java.exe -ArgumentList "-cp","lib/*","beer_wanter_2"
+          Start-Sleep -Seconds 8
+          "java exited: $($j.HasExited) $($j.ExitCode)"
           Start-Sleep -Seconds 15
           # The game is run by its own Java
           $game = Get-Process | Where-Object { $_.Path -like "$PWD\beer_wanter_2_windows\*" }
