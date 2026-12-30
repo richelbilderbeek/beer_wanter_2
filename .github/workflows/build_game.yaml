@@ -117,7 +117,9 @@ jobs:
           New-Item -ItemType Directory sketch/beer_wanter_2
           Copy-Item -Recurse beer_wanter_2.pde, data sketch/beer_wanter_2/
           ./processing-4.3/processing-java.exe --sketch="$PWD/sketch/beer_wanter_2" --output="$PWD/beer_wanter_2_windows" --export --variant windows-amd64 | Out-Host
-          Get-ChildItem beer_wanter_2_windows -Name
+          # Only needed to develop Java programs
+          Remove-Item -Recurse -ErrorAction Ignore beer_wanter_2_windows/java/jmods, beer_wanter_2_windows/java/include, beer_wanter_2_windows/java/lib/src.zip
+          "{0:N0} MB" -f ((Get-ChildItem -Recurse beer_wanter_2_windows | Measure-Object -Sum Length).Sum / 1MB)
 
       - name: The game must start and keep running without Java or Processing being installed
         shell: pwsh
@@ -125,7 +127,8 @@ jobs:
           Remove-Item -Recurse processing-4.3, processing.zip
           $env:PATH = "C:\Windows\System32;C:\Windows"
           Remove-Item Env:JAVA_HOME -ErrorAction Ignore
-          Start-Process -FilePath beer_wanter_2_windows/beer_wanter_2.exe
+          # As when double-clicking it
+          Start-Process -WorkingDirectory beer_wanter_2_windows -FilePath beer_wanter_2_windows/beer_wanter_2.exe
           Start-Sleep -Seconds 15
           # The game is run by its own Java
           $game = Get-Process | Where-Object { $_.Path -like "$PWD\beer_wanter_2_windows\*" }
